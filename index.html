@@ -43,11 +43,13 @@ h1 i{font-style:italic;color:var(--rose)}
 .top{display:flex;justify-content:space-between;align-items:center}
 .date{font-family:var(--serif);font-size:2.5rem;line-height:1}
 .date small{display:block;font:700 .85rem var(--sans);color:#f0cfdc;margin-top:4px}
-.tick{width:62px;height:62px;border-radius:50%;border:2.5px dashed #f1b7cb;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .25s}
-.tick:active{transform:scale(.92)}
+.tick{width:62px;height:62px;border-radius:50%;border:2.5px dashed #f1b7cb;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .25s,opacity .25s}
+.tick:not(:disabled):active{transform:scale(.92)}
+.tick:disabled{opacity:.3;cursor:not-allowed}
 .tick:focus-visible,.alerts:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tick svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32;stroke-dashoffset:32;transition:stroke-dashoffset .35s .05s}
 .done .tick{background:#fff;border:2.5px solid #fff}
+.done .tick:disabled{opacity:1;cursor:default}
 .done .tick svg{stroke:#d63b6c;stroke-dashoffset:0}
 .msg{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:.97rem;line-height:1.45}
 .hint{color:#cfa9bd;font-size:.92rem}
@@ -176,12 +178,16 @@ function render(){
     c.className='card'+(done?' done':'')+(isToday?' today':'')+(missed?' missed':'');
     const body=done?'<p class="line">'+LOVE[i%LOVE.length]+'</p><span class="sign">— '+FROM+' ❤</span>'
       :missed?'<p class="hint">'+FORGOT[i%FORGOT.length]+'</p><span class="sign">— '+FROM+'</span>'
-      :'<p class="hint">Tick after your tablet to open a love note 💌</p>';
+      :isToday?'<p class="hint">Tick after your tablet to open a love note 💌</p>'
+      :'<p class="hint">Available on '+d.getDate()+' '+MON[d.getMonth()]+' to tick 💌</p>';
+    const label=isToday?(done?'Untick ':'Tick ')+d.getDate()+' Dec'
+      :(done?'Ticked ':'Tick disabled for ')+d.getDate()+' Dec';
     c.innerHTML=(isToday?'<span class="pill">Today</span>':'')+
       '<div class="top"><div class="date">'+d.getDate()+' '+MON[d.getMonth()]+'<small>'+WD[d.getDay()]+'</small></div>'+
-      '<button class="tick" aria-label="'+(done?'Untick ':'Tick ')+d.getDate()+' Dec" aria-pressed="'+done+'"><svg viewBox="0 0 32 32"><path d="M6 17l7 7 13-15"/></svg></button></div>'+
+      '<button class="tick" aria-label="'+label+'" aria-pressed="'+done+'"'+(isToday?'':' disabled')+'><svg viewBox="0 0 32 32"><path d="M6 17l7 7 13-15"/></svg></button></div>'+
       '<div class="msg">'+body+'</div>';
     c.querySelector('.tick').addEventListener('click',e=>{
+      if(!isToday)return;
       if(st.done[k])delete st.done[k];else{st.done[k]=1;burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2)}
       save();render()});
     g.appendChild(c)});
