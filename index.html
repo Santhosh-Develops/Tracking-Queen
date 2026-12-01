@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tablet Tracker ❤</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b1033">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tablet ❤">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2b1033;--rose:#ef5d86;--gold:#f6c26b;--ivory:#fff6f2;
+--serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,sans-serif;--hand:'Caveat','Segoe Script',cursive}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{font-family:var(--sans);color:var(--ivory);min-height:100vh;padding:max(24px,env(safe-area-inset-top)) 16px max(50px,env(safe-area-inset-bottom));
+background:radial-gradient(900px 500px at 15% -10%,#6a2160 0%,transparent 60%),radial-gradient(800px 500px at 100% 10%,#8a2b55 0%,transparent 55%),var(--plum)}
+.wrap{max-width:980px;margin:0 auto}
+header{text-align:center;padding:16px 0 4px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05}
+h1 i{font-style:italic;color:var(--rose)}
+.sub{margin-top:10px;color:#e9c9d8;font-size:.98rem}
+.banner{margin:22px auto 0;max-width:620px;border-radius:20px;padding:16px 18px;font-weight:600;line-height:1.45;border:1.5px solid transparent}
+.banner .sign{display:block;margin-top:6px}
+.b-remind{background:rgba(246,194,107,.15);border-color:var(--gold)}
+.b-forgot{background:rgba(255,80,100,.18);border-color:#ff6b7f}
+.b-done{background:rgba(120,220,160,.14);border-color:#7fe3a8}
+.b-info{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.alerts{display:block;margin:12px auto 0;font:700 .9rem var(--sans);color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.progress{margin:24px auto 26px;max-width:560px}
+.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .5s}
+.count{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;color:#f3d6e2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{position:relative;border-radius:22px;padding:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:14px;min-height:240px}
+.card.today{border-color:var(--gold);box-shadow:0 0 0 2px rgba(246,194,107,.35)}
+.card.missed{border-color:#ff6b7f;background:rgba(255,80,100,.1)}
+.card.done{background:linear-gradient(160deg,#e84d7a,#a8326a);border-color:transparent;box-shadow:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.date{font-family:var(--serif);font-size:2.5rem;line-height:1}
+.date small{display:block;font:700 .85rem var(--sans);color:#f0cfdc;margin-top:4px}
+.tick{width:62px;height:62px;border-radius:50%;border:2.5px dashed #f1b7cb;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .25s}
+.tick:active{transform:scale(.92)}
+.tick:focus-visible,.alerts:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tick svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32;stroke-dashoffset:32;transition:stroke-dashoffset .35s .05s}
+.done .tick{background:#fff;border:2.5px solid #fff}
+.done .tick svg{stroke:#d63b6c;stroke-dashoffset:0}
+.msg{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:.97rem;line-height:1.45}
+.hint{color:#cfa9bd;font-size:.92rem}
+.missed .hint{color:#ffb3bd}
+.line{font-weight:600}
+.sign{font-family:var(--hand);font-size:1.7rem;color:var(--gold);line-height:1}
+.pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:800 .72rem var(--sans);background:var(--gold);color:var(--plum);padding:2px 10px;border-radius:999px}
+.final{margin:40px auto 0;text-align:center;max-width:560px;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5;color:#f6d9e4}
+.final b{display:block;margin-top:8px;font:600 2.2rem var(--hand);color:var(--gold);font-style:normal}
+.heart{position:fixed;pointer-events:none;font-size:22px;z-index:9;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-160px) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Tablet time,<br><i>my love</i> ❤</h1>
+  <p class="sub">1 Dec – 31 Dec 2026, alternate days. Take it between 7 AM and 8 PM, then tick.<br>If you forget, the app rings an alert for you ❤</p>
+  <div id="banner" class="banner b-info" role="status" aria-live="polite"></div>
+  <button id="alerts" class="alerts">🔔 Turn on alert sound</button>
+</header>
+<section class="progress">
+  <div class="bar"><span id="fill"></span></div>
+  <div class="count"><span id="cnt"></span><span id="pct"></span></div>
+</section>
+<main class="grid" id="grid"></main>
+<p class="final">Every tick means you’re taking care of the person I love most.<b>— Santhosh ❤</b></p>
+</div>
+<script>
+/* ===== EDIT YOUR MESSAGES HERE (Santhosh) ===== */
+const FROM = "Santhosh";
+const WINDOW_START = 7;      // 7 AM
+const WINDOW_END   = 20;     // 8 PM
+const ALERT_EVERY_MIN = 10;  // alert sound repeats every 10 min until she ticks
+const LOVE = [ // shown after she ticks
+"Did you take your tablet? Because you’re the only medicine my heart needs.",
+"Are you a magnet? Because I’m stuck on you every single day.",
+"Take care of yourself. My whole world lives in your smile.",
+"Are you WiFi? Because I’m feeling a strong connection with you.",
+"If beauty were a tablet, you’d be my daily dose.",
+"Do you have a map? I keep getting lost in your eyes.",
+"You’re my favourite notification. Always.",
+"Is your name Google? Because you have everything I’ve been searching for.",
+"One tick for you, a thousand heartbeats for me.",
+"Are you a charger? Because without you my battery dies.",
+"Healthy you means happy me. Keep smiling, my love.",
+"Do you believe in love at first sight, or should I walk past you again?",
+"You must be a star, because my whole sky lights up with you.",
+"Roses are red, tablets are white, take yours on time and I’ll love you all night.",
+"Are you sugar? Because you make my life sweeter.",
+"You’re my best chapter, and the year’s last tick is just the beginning of us."
+];
+const REMIND = [ // tablet day, 7 AM to 8 PM, not ticked yet (alert sound plays)
+"Good morning, my love ☀ Don’t forget your tablet today. Your health is my happiness.",
+"Hey cutie, it’s tablet time! One tick and you’ll make my whole day.",
+"Quick reminder from your biggest fan: take your tablet and tick it ❤",
+"Little reminder, my girl. Take care of yourself, I need you healthy and smiling."
+];
+const FORGOT = [ // after 8 PM and still not ticked
+"You forgot your tablet today, my love 🥺 Please take it now and tick it. I worry about you.",
+"Oops! Today’s tablet is still not ticked. Take it now for me, okay?",
+"Missed it today? No problem, take it now and tick. Don’t make me worry, baby ❤",
+"Tablet alert! You forgot today. Please take care of yourself, you matter so much to me."
+];
+const DONE_TODAY = "Today’s tablet done ✔ Proud of you, my love ❤";
+/* ============================================== */
+
+const KEY='santhosh-tablet-final-dec2026';
+let st={done:{},notified:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const days=()=>{const o=[],d=new Date(2026,11,1);while(d.getMonth()===11){o.push(new Date(d));d.setDate(d.getDate()+2)}return o};
+const ab=document.getElementById('alerts');
+
+function burst(x,y){for(let i=0;i<9;i++){const h=document.createElement('span');h.className='heart';
+  h.textContent=['❤','💖','💗','💕'][i%4];h.style.left=x+'px';h.style.top=y+'px';
+  h.style.setProperty('--dx',(Math.random()*160-80)+'px');h.style.animationDelay=(i*40)+'ms';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}}
+
+/* ---- alert sound: works offline, while the app is open ---- */
+let ac=null,lastAlert=0;
+const audioReady=()=>ac&&ac.state==='running';
+function unlock(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+function chime(){
+  if(!audioReady())return false;
+  const t=ac.currentTime;
+  for(let i=0;i<8;i++){const o=ac.createOscillator(),g=ac.createGain(),a=t+i*.3;
+    o.type='triangle';o.frequency.value=i%2?880:1175;
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.5,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.28);
+    o.connect(g);g.connect(ac.destination);o.start(a);o.stop(a+.3)}
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  return true}
+function maybeAlert(){
+  if(Date.now()-lastAlert<ALERT_EVERY_MIN*60000)return;
+  if(chime())lastAlert=Date.now()}
+function refreshBtn(){ab.textContent=audioReady()?'🔔 Alert sound is on (tap to test)':'🔔 Turn on alert sound'}
+
+async function notify(title,body){
+  try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const r=await navigator.serviceWorker.getRegistration();
+    if(r)r.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[300,150,300]});else new Notification(title,{body,icon:'icon-192.png'})}catch(e){}}
+
+function today(list){
+  const now=new Date(),k=key(now),h=now.getHours(),idx=list.findIndex(d=>key(d)===k);
+  if(now<new Date(2026,11,1)) return {t:'info',msg:'Your tablet days start on 1 December 2026. ❤'};
+  if(idx<0) return {t:'info',msg:'No tablet today. Rest well, my love. Next one is on the next alternate day ❤'};
+  if(st.done[k]) return {t:'done',msg:DONE_TODAY};
+  if(h>=WINDOW_END) return {t:'forgot',msg:FORGOT[idx%FORGOT.length],k,idx};
+  if(h>=WINDOW_START) return {t:'remind',msg:REMIND[idx%REMIND.length],k,idx};
+  return {t:'info',msg:'Tablet window opens at 7 AM today. Sleep well ❤'};
+}
+
+function render(){
+  const list=days(),now=new Date(),tk=key(now),g=document.getElementById('grid');g.innerHTML='';
+  const startToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let n=0;
+  list.forEach((d,i)=>{
+    const k=key(d),done=!!st.done[k];if(done)n++;
+    const isToday=k===tk;
+    const missed=!done&&(d<startToday||(isToday&&now.getHours()>=WINDOW_END));
+    const c=document.createElement('article');
+    c.className='card'+(done?' done':'')+(isToday?' today':'')+(missed?' missed':'');
+    const body=done?'<p class="line">'+LOVE[i%LOVE.length]+'</p><span class="sign">— '+FROM+' ❤</span>'
+      :missed?'<p class="hint">'+FORGOT[i%FORGOT.length]+'</p><span class="sign">— '+FROM+'</span>'
+      :'<p class="hint">Tick after your tablet to open a love note 💌</p>';
+    c.innerHTML=(isToday?'<span class="pill">Today</span>':'')+
+      '<div class="top"><div class="date">'+d.getDate()+' '+MON[d.getMonth()]+'<small>'+WD[d.getDay()]+'</small></div>'+
+      '<button class="tick" aria-label="'+(done?'Untick ':'Tick ')+d.getDate()+' Dec" aria-pressed="'+done+'"><svg viewBox="0 0 32 32"><path d="M6 17l7 7 13-15"/></svg></button></div>'+
+      '<div class="msg">'+body+'</div>';
+    c.querySelector('.tick').addEventListener('click',e=>{
+      if(st.done[k])delete st.done[k];else{st.done[k]=1;burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2)}
+      save();render()});
+    g.appendChild(c)});
+  document.getElementById('fill').style.width=(n/list.length*100)+'%';
+  document.getElementById('cnt').textContent=n+' of '+list.length+' tablets taken';
+  document.getElementById('pct').textContent=Math.round(n/list.length*100)+'% ❤';
+  const s=today(list),b=document.getElementById('banner');
+  b.className='banner b-'+s.t;
+  b.innerHTML=s.msg+(s.t==='remind'||s.t==='forgot'?'<span class="sign">— '+FROM+' ❤</span>':'');
+  if(s.t==='remind')maybeAlert();
+  if((s.t==='remind'||s.t==='forgot')&&!st.notified[s.k+s.t]){
+    st.notified[s.k+s.t]=1;save();notify(s.t==='forgot'?'Tablet forgotten? 🥺':'Tablet time ❤',s.msg+' — '+FROM)}
+  refreshBtn();
+}
+
+ab.onclick=()=>{unlock();try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  setTimeout(()=>{chime();refreshBtn()},250)};
+/* first tap anywhere unlocks the sound (phones block audio until a tap) */
+document.addEventListener('pointerdown',()=>{unlock();setTimeout(()=>{refreshBtn();if(today(days()).t==='remind')maybeAlert()},200)});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+setInterval(render,30000);
+render();
+</script>
+</body>
+</html>
